@@ -112,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const q = search.value.trim().toLowerCase();
         const hits = q.length < 2 ? [] : (window.WIKI_INDEX || []).filter((e) => e[0].toLowerCase().includes(q)).slice(0, 8);
         results.replaceChildren(...hits.map(([title, page, url]) => {
-            const a = Object.assign(document.createElement("a"), { href: url, textContent: title, className: "list-group-item list-group-item-action" });
+            const a = Object.assign(document.createElement("a"), { href: new URL(url || "./", document.querySelector('script[src$="search-index.js"]').src).href, textContent: title, className: "list-group-item list-group-item-action" });
             a.append(Object.assign(document.createElement("small"), { textContent: page }));
             return a;
         }));
